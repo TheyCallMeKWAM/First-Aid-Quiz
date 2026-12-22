@@ -5,14 +5,17 @@
 //   1. Minor or major
 //   2. Select every real treatment item. The list is the real
 //      items plus 1 to 3 decoys, shuffled.
-// An injury counts as correct only when both steps are perfect.
+// Scoring: 1 point for minor/major and 1 point for each real
+// item found. Each decoy picked takes 1 point off the treatment
+// points, which never go below 0 for an injury.
 // =============================================================
 
 const state = {
   selectedLength: 10,
   questions: [],
   currentIndex: 0,
-  score: 0,
+  score: 0,      // points earned
+  possible: 0,   // points available so far
   severityRight: 0,
   itemsFound: 0,
   itemsTotal: 0,
@@ -65,7 +68,7 @@ function prepareInjury(injury) {
 function startQuiz(injuries) {
   Object.assign(state, {
     questions: injuries.map(prepareInjury),
-    currentIndex: 0, score: 0, severityRight: 0,
+    currentIndex: 0, score: 0, possible: 0, severityRight: 0,
     itemsFound: 0, itemsTotal: 0, decoysPicked: 0, missed: []
   });
   showScreen('quiz');
@@ -76,13 +79,17 @@ function startNewQuiz() {
   startQuiz(shuffleArray([...INJURIES]).slice(0, state.selectedLength));
 }
 
+function showScore() {
+  $('score-display').textContent = `Score: ${state.score} / ${state.possible}`;
+}
+
 // ----- Show an injury -----
 function renderQuestion() {
   const { injury, options } = state.questions[state.currentIndex];
   state.severityPick = null;
 
   $('question-counter').textContent = `Injury ${state.currentIndex + 1} of ${state.questions.length}`;
-  $('score-display').textContent = `Score: ${state.score}`;
+  showScore();
   $('progress-fill').style.width = `${(state.currentIndex / state.questions.length) * 100}%`;
   $('injury-name').textContent = injury.name;
 
@@ -176,22 +183,27 @@ $('check-btn').addEventListener('click', () => {
 
   const severityOk = state.severityPick === injury.severity;
   const itemsOk = !forgot.length && !wrong.length;
+  const found = injury.items.length - forgot.length;
+  const points = (severityOk ? 1 : 0) + Math.max(0, found - wrong.length);
+  const possible = 1 + injury.items.length;
+  state.score += points;
+  state.possible += possible;
+
   if (severityOk && itemsOk) {
-    state.score++;
-    $('feedback-text').textContent = '✓ Correct';
+    $('feedback-text').textContent = `✓ Correct: ${points} of ${possible} points`;
     $('explanation-text').textContent = '';
   } else {
-    $('feedback-text').textContent = '✗ Not quite';
+    $('feedback-text').textContent = `✗ Not quite: ${points} of ${possible} points`;
     const parts = [];
     if (!severityOk) parts.push(`This is a ${injury.severity.toLowerCase()} injury.`);
     if (forgot.length) parts.push(`You missed ${forgot.length} item${forgot.length > 1 ? 's' : ''}.`);
-    if (wrong.length) parts.push(`You picked ${wrong.length} fake item${wrong.length > 1 ? 's' : ''}.`);
+    if (wrong.length) parts.push(`You picked ${wrong.length} fake item${wrong.length > 1 ? 's' : ''} (1 point off each).`);
     if (itemsOk) parts.push('Your treatment items were all right.');
     $('explanation-text').textContent = parts.join(' ');
     state.missed.push({ injury, severityPick: state.severityPick, forgot, wrong });
   }
 
-  $('score-display').textContent = `Score: ${state.score}`;
+  showScore();
   $('feedback').classList.remove('hidden');
   $('check-btn').classList.add('hidden');
   const last = state.currentIndex === state.questions.length - 1;
@@ -210,13 +222,14 @@ $('next-btn').addEventListener('click', () => {
 // ----- Results -----
 function showResults() {
   const total = state.questions.length;
-  $('final-percentage').textContent = `${Math.round((state.score / total) * 100)}%`;
+  $('final-percentage').textContent = `${Math.round((state.score / state.possible) * 100)}%`;
   $('correct-count').textContent = state.score;
-  $('total-count').textContent = total;
+  $('total-count').textContent = state.possible;
   $('results-breakdown').textContent =
     `Minor or major: ${state.severityRight} of ${total}. ` +
     `Treatment items found: ${state.itemsFound} of ${state.itemsTotal}. ` +
-    `Fake items picked: ${state.decoysPicked}.`;
+    `Fake items picked: ${state.decoysPicked}. ` +
+    `Perfect injuries: ${total - state.missed.length} of ${total}.`;
 
   $('missed-list').innerHTML = state.missed.map(({ injury, severityPick, forgot, wrong }) => `
     <div class="missed-item">

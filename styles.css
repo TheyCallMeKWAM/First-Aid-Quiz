@@ -494,7 +494,7 @@ button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
 }
 .item-btn[aria-pressed="true"] .tick::before { content: "✓"; }
 .item-btn[aria-pressed="true"]:not(:disabled) { background: var(--black); color: var(--white); }
-.item-btn.forgot { border: 2px dashed var(--correct); color: #15803d; font-weight: 600; }
+.item-btn.forgot { border: 2px dotted var(--incorrect); color: #b91c1c; font-weight: 600; }
 .item-note { font-size: 0.875rem; font-weight: 700; flex-shrink: 0; }
 .option-btn.correct { background: #15803d; border-color: #15803d; }
 .primary-btn:disabled { background: var(--gray-300); border-color: var(--gray-300); color: var(--gray-700); cursor: not-allowed; }
@@ -503,7 +503,7 @@ button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
 .breakdown { color: var(--gray-700); }
 .missed-question .category-tag { margin: 0 0 0 0.5rem; }
 .missed-items { padding-left: 1.25rem; margin-bottom: 0.5rem; }
-.forgot-item { color: #15803d; font-weight: 600; }
+.forgot-item { color: #b91c1c; font-weight: 600; }
 
 @media (max-width: 480px) {
   .injury-name { font-size: 1.625rem; }
