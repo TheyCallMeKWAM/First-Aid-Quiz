@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>First Aid Practice Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+
+    <!-- SCREEN 1: SETUP -->
+    <section id="setup-screen" class="screen">
+      <h1>First Aid Competition</h1>
+      <p class="subtitle">Practice Quiz</p>
+
+      <p class="intro">
+        You get an injury. Decide if it is minor or major, then pick its
+        treatment items. Watch out: some of the choices are fake.
+      </p>
+
+      <div class="setup-block">
+        <p class="setup-label">How many injuries?</p>
+        <div class="button-row" id="length-options">
+          <button class="length-btn" data-length="5">5</button>
+          <button class="length-btn selected" data-length="10">10</button>
+          <button class="length-btn" data-length="20">20</button>
+          <button class="length-btn" data-length="40">40</button>
+          <button class="length-btn" data-length="9999">All</button>
+        </div>
+      </div>
+
+      <button id="start-btn" class="primary-btn">Start Quiz</button>
+    </section>
+
+    <!-- SCREEN 2: QUIZ -->
+    <section id="quiz-screen" class="screen hidden">
+      <header class="quiz-header">
+        <div class="progress-info">
+          <span id="question-counter"></span>
+          <span id="score-display"></span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </header>
+
+      <h2 id="injury-name" class="injury-name" tabindex="-1"></h2>
+
+      <p class="step-label">1. Minor or major?</p>
+      <div class="severity-row" id="severity-options">
+        <button class="option-btn severity-btn" data-severity="Minor">Minor</button>
+        <button class="option-btn severity-btn" data-severity="Major">Major</button>
+      </div>
+
+      <div id="treatment-step" class="hidden">
+        <p class="step-label">2. Select every treatment item</p>
+        <div id="options-container" class="options-container"></div>
+      </div>
+
+      <div id="feedback" class="feedback hidden" role="status">
+        <p id="feedback-text"></p>
+        <p id="explanation-text" class="explanation"></p>
+      </div>
+
+      <button id="check-btn" class="primary-btn hidden" disabled>Check Answer</button>
+      <button id="next-btn" class="primary-btn hidden">Next Injury</button>
+    </section>
+
+    <!-- SCREEN 3: RESULTS -->
+    <section id="results-screen" class="screen hidden">
+      <h1>Quiz Complete</h1>
+
+      <div class="results-summary">
+        <div class="score-circle"><span id="final-percentage">0%</span></div>
+        <p class="results-detail">
+          <strong id="correct-count">0</strong> of
+          <strong id="total-count">0</strong> injuries fully correct
+        </p>
+        <p id="results-breakdown" class="breakdown"></p>
+      </div>
+
+      <div id="missed-section" class="missed-section hidden">
+        <h2>Review: Missed Injuries</h2>
+        <div id="missed-list"></div>
+      </div>
+
+      <div class="button-row">
+        <button id="retry-btn" class="primary-btn hidden">Practice Missed</button>
+        <button id="restart-btn" class="primary-btn">New Quiz</button>
+        <button id="home-btn" class="secondary-btn">Back to Start</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Injury bank first, then quiz logic -->
+  <script src="injuries.js"></script>
+  <script src="quiz.js"></script>
+</body>
+</html>

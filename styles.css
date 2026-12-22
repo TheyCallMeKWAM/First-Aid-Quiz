@@ -1,0 +1,515 @@
+/* =============================================================
+   FIRST AID QUIZ - STYLES (from the Aquatic Safety Inspector quiz)
+   Minimalist black & white theme
+   ============================================================= */
+
+/* ----- Reset & base ----- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --gray-100: #f5f5f5;
+  --gray-300: #d4d4d4;
+  --gray-500: #737373;
+  --gray-700: #404040;
+  --correct: #16a34a;
+  --incorrect: #dc2626;
+
+  /* Reference tag colours
+     Slides: neutral grey to match the minimalist theme
+     Regulation: amber/orange to mirror the orange-highlighted boxes
+                 used throughout the LSS comprehensive study guide */
+  --ref-slide-bg: #1f2937;
+  --ref-slide-text: #ffffff;
+  --ref-reg-bg: #fef3c7;
+  --ref-reg-border: #d97706;
+  --ref-reg-text: #78350f;
+
+  --border: 1px solid var(--black);
+  --transition: 150ms ease;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  background-color: var(--white);
+  color: var(--black);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ----- Layout ----- */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+  min-height: 100%;
+}
+
+.screen {
+  animation: fadeIn 250ms ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* ----- Typography ----- */
+h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  color: var(--gray-500);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.intro {
+  font-size: 1rem;
+  color: var(--gray-700);
+  margin-bottom: 2.5rem;
+  max-width: 60ch;
+}
+
+/* ----- Setup screen ----- */
+.setup-block {
+  margin-bottom: 2rem;
+}
+
+.setup-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.button-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.length-btn {
+  flex: 1;
+  min-width: 80px;
+  padding: 0.875rem 1.25rem;
+  background: var(--white);
+  color: var(--black);
+  border: var(--border);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.length-btn:hover {
+  background: var(--gray-100);
+}
+
+.length-btn.selected {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* ----- Primary & secondary buttons ----- */
+.primary-btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  background: var(--black);
+  color: var(--white);
+  border: var(--border);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 1rem;
+}
+
+.primary-btn:hover {
+  background: var(--gray-700);
+}
+
+.secondary-btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  background: var(--white);
+  color: var(--black);
+  border: var(--border);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 1rem;
+}
+
+.secondary-btn:hover {
+  background: var(--gray-100);
+}
+
+/* ----- Quiz screen ----- */
+.quiz-header {
+  margin-bottom: 2rem;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--gray-500);
+  margin-bottom: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--gray-300);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--black);
+  width: 0;
+  transition: width 300ms ease;
+}
+
+.category-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gray-500);
+  margin-bottom: 1rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--gray-300);
+}
+
+.question-text {
+  font-size: 1.375rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  line-height: 1.4;
+}
+
+/* ----- Answer options ----- */
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--white);
+  color: var(--black);
+  border: var(--border);
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: var(--gray-100);
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.option-letter {
+  font-weight: 700;
+  flex-shrink: 0;
+  width: 1.5rem;
+}
+
+/* States after answering */
+.option-btn.correct {
+  background: var(--correct);
+  color: var(--white);
+  border-color: var(--correct);
+}
+
+.option-btn.incorrect {
+  background: var(--incorrect);
+  color: var(--white);
+  border-color: var(--incorrect);
+}
+
+.option-btn.faded {
+  opacity: 0.4;
+}
+
+/* ----- Feedback ----- */
+.feedback {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--black);
+  background: var(--gray-100);
+  margin-bottom: 1.5rem;
+}
+
+.feedback p {
+  font-weight: 600;
+}
+
+.explanation {
+  margin-top: 0.5rem;
+  font-weight: 400 !important;
+  color: var(--gray-700);
+  font-size: 0.95rem;
+}
+
+/* =============================================================
+   REFERENCE TAGS
+   Slide refs use a dark grey/black tag (matches minimalist theme)
+   Regulation refs use an amber/orange tag (matches the orange
+   highlight convention in your LSS comprehensive study guide)
+   ============================================================= */
+.references {
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--gray-300);
+}
+
+.references-title {
+  font-size: 0.75rem;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gray-500);
+  margin-bottom: 0.5rem;
+}
+
+.references-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ref-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  border-radius: 2px;
+}
+
+.ref-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.5rem;
+  flex-shrink: 0;
+}
+
+.ref-value {
+  font-weight: 500;
+}
+
+/* Slide reference: dark grey */
+.ref-tag.ref-slide {
+  background: var(--ref-slide-bg);
+  color: var(--ref-slide-text);
+}
+.ref-tag.ref-slide .ref-label {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--ref-slide-text);
+}
+
+/* Regulation reference: amber/orange (matches the study guide) */
+.ref-tag.ref-regulation {
+  background: var(--ref-reg-bg);
+  color: var(--ref-reg-text);
+  border-left: 3px solid var(--ref-reg-border);
+}
+.ref-tag.ref-regulation .ref-label {
+  background: var(--ref-reg-border);
+  color: var(--white);
+}
+
+/* ----- Results screen ----- */
+.results-summary {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.score-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 160px;
+  border: 3px solid var(--black);
+  border-radius: 50%;
+  margin: 1rem 0;
+}
+
+.score-circle span {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.results-detail {
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.pass-fail {
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pass-fail.pass {
+  color: var(--correct);
+}
+
+.pass-fail.fail {
+  color: var(--incorrect);
+}
+
+/* ----- Missed questions section ----- */
+.missed-section {
+  margin-bottom: 2rem;
+  border-top: var(--border);
+  padding-top: 2rem;
+}
+
+.missed-section h2 {
+  margin-bottom: 1.5rem;
+}
+
+.missed-item {
+  border: var(--border);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.missed-question {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.missed-answer {
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.missed-answer .label {
+  font-weight: 600;
+  display: inline-block;
+  width: 90px;
+}
+
+.missed-answer.your-answer {
+  color: var(--incorrect);
+}
+
+.missed-answer.correct-answer {
+  color: var(--correct);
+}
+
+.missed-explanation {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--gray-300);
+  font-size: 0.9rem;
+  color: var(--gray-700);
+}
+
+/* ----- Mobile tweaks ----- */
+@media (max-width: 480px) {
+  .container {
+    padding: 2rem 1rem 3rem;
+  }
+  h1 { font-size: 1.75rem; }
+  .question-text { font-size: 1.125rem; }
+  .button-row { flex-direction: column; }
+  .button-row .primary-btn,
+  .button-row .secondary-btn { width: 100%; }
+  .ref-tag {
+    flex-wrap: wrap;
+  }
+}
+
+/* =============================================================
+   FIRST AID QUIZ ADDITIONS
+   ============================================================= */
+:root { color-scheme: light; }
+
+button { font-family: inherit; }
+button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.injury-name { font-size: 2rem; font-weight: 700; line-height: 1.2; margin-bottom: 1.75rem; outline: none; }
+.step-label { font-weight: 600; margin-bottom: 0.75rem; }
+.severity-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 2rem; }
+.severity-btn { justify-content: center; font-weight: 600; }
+
+.item-btn { align-items: center; }
+.item-label { flex: 1; }
+.tick {
+  flex: 0 0 1.375rem;
+  height: 1.375rem;
+  border: 2px solid currentColor;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  line-height: 1;
+}
+.item-btn[aria-pressed="true"] .tick::before { content: "✓"; }
+.item-btn[aria-pressed="true"]:not(:disabled) { background: var(--black); color: var(--white); }
+.item-btn.forgot { border: 2px dashed var(--correct); color: #15803d; font-weight: 600; }
+.item-note { font-size: 0.875rem; font-weight: 700; flex-shrink: 0; }
+.option-btn.correct { background: #15803d; border-color: #15803d; }
+.primary-btn:disabled { background: var(--gray-300); border-color: var(--gray-300); color: var(--gray-700); cursor: not-allowed; }
+
+.explanation:empty { display: none; }
+.breakdown { color: var(--gray-700); }
+.missed-question .category-tag { margin: 0 0 0 0.5rem; }
+.missed-items { padding-left: 1.25rem; margin-bottom: 0.5rem; }
+.forgot-item { color: #15803d; font-weight: 600; }
+
+@media (max-width: 480px) {
+  .injury-name { font-size: 1.625rem; }
+  #length-options { flex-direction: row; }
+  #length-options .length-btn { min-width: 56px; padding: 0.875rem 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
