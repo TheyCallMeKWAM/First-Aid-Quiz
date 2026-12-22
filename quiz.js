@@ -7,7 +7,8 @@
 //      items plus 1 to 3 decoys, shuffled.
 // Scoring: 1 point for minor/major and 1 point for each real
 // item found. Each decoy picked takes 1 point off the treatment
-// points, which never go below 0 for an injury.
+// points, which never go below 0 for an injury. The score is
+// only shown on the results screen.
 // =============================================================
 
 const state = {
@@ -79,17 +80,12 @@ function startNewQuiz() {
   startQuiz(shuffleArray([...INJURIES]).slice(0, state.selectedLength));
 }
 
-function showScore() {
-  $('score-display').textContent = `Score: ${state.score} / ${state.possible}`;
-}
-
 // ----- Show an injury -----
 function renderQuestion() {
   const { injury, options } = state.questions[state.currentIndex];
   state.severityPick = null;
 
   $('question-counter').textContent = `Injury ${state.currentIndex + 1} of ${state.questions.length}`;
-  showScore();
   $('progress-fill').style.width = `${(state.currentIndex / state.questions.length) * 100}%`;
   $('injury-name').textContent = injury.name;
 
@@ -190,20 +186,19 @@ $('check-btn').addEventListener('click', () => {
   state.possible += possible;
 
   if (severityOk && itemsOk) {
-    $('feedback-text').textContent = `✓ Correct: ${points} of ${possible} points`;
+    $('feedback-text').textContent = '✓ Correct';
     $('explanation-text').textContent = '';
   } else {
-    $('feedback-text').textContent = `✗ Not quite: ${points} of ${possible} points`;
+    $('feedback-text').textContent = '✗ Not quite';
     const parts = [];
     if (!severityOk) parts.push(`This is a ${injury.severity.toLowerCase()} injury.`);
     if (forgot.length) parts.push(`You missed ${forgot.length} item${forgot.length > 1 ? 's' : ''}.`);
-    if (wrong.length) parts.push(`You picked ${wrong.length} fake item${wrong.length > 1 ? 's' : ''} (1 point off each).`);
+    if (wrong.length) parts.push(`You picked ${wrong.length} fake item${wrong.length > 1 ? 's' : ''}.`);
     if (itemsOk) parts.push('Your treatment items were all right.');
     $('explanation-text').textContent = parts.join(' ');
     state.missed.push({ injury, severityPick: state.severityPick, forgot, wrong });
   }
 
-  showScore();
   $('feedback').classList.remove('hidden');
   $('check-btn').classList.add('hidden');
   const last = state.currentIndex === state.questions.length - 1;
